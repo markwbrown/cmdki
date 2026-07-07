@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-zinc-950 text-zinc-200 antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+code, pre, .mono {
+  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
+}
+
+/* Rendered markdown (DocOverlay). Kept plain — reader styles, not branding. */
+.md-body {
+  @apply text-sm leading-relaxed text-zinc-300;
+}
+.md-body h1 { @apply mb-3 mt-6 text-xl font-semibold text-zinc-100 first:mt-0; }
+.md-body h2 { @apply mb-2 mt-6 border-b border-zinc-800 pb-1 text-lg font-semibold text-zinc-100 first:mt-0; }
+.md-body h3 { @apply mb-2 mt-5 text-base font-semibold text-zinc-100; }
+.md-body h4, .md-body h5, .md-body h6 { @apply mb-1.5 mt-4 text-sm font-semibold text-zinc-200; }
+.md-body p { @apply my-3; }
+.md-body a { @apply text-emerald-400 underline decoration-emerald-800 underline-offset-2 hover:text-emerald-300; }
+.md-body ul { @apply my-3 list-disc space-y-1 pl-6; }
+.md-body ol { @apply my-3 list-decimal space-y-1 pl-6; }
+.md-body li > ul, .md-body li > ol { @apply my-1; }
+.md-body blockquote { @apply my-3 border-l-2 border-zinc-700 pl-4 text-zinc-400; }
+.md-body code { @apply rounded bg-zinc-800/80 px-1.5 py-0.5 text-[0.85em] text-zinc-200; }
+.md-body pre { @apply my-3 overflow-x-auto rounded-md border border-zinc-800 bg-zinc-900/70 p-4 text-xs; }
+.md-body pre code { @apply bg-transparent p-0; }
+.md-body table { @apply my-3 w-full border-collapse text-xs; }
+.md-body th { @apply border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-left font-semibold text-zinc-200; }
+.md-body td { @apply border border-zinc-800 px-3 py-1.5 align-top; }
+.md-body hr { @apply my-6 border-zinc-800; }
+.md-body img { @apply max-w-full; }

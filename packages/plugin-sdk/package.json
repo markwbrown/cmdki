@@ -1,0 +1,23 @@
+{
+  "name": "@cmdki/plugin-sdk",
+  "version": "0.1.0",
+  "description": "Typed interfaces for third-party cmdki plugins (Constitution art. 10)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "true"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

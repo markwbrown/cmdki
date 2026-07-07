@@ -1,0 +1,21 @@
+{
+  "name": "cmdki",
+  "version": "0.1.0",
+  "private": true,
+  "description": "cmdki — local-first developer operating environment for Claude Code",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "pnpm@10.23.0",
+  "pnpm": {
+    "onlyBuiltDependencies": ["node-pty"]
+  },
+  "scripts": {
+    "postinstall": "node -e \"const g=require('fs');const p='node_modules/.pnpm';if(g.existsSync(p))for(const d of g.readdirSync(p))if(d.startsWith('node-pty@')){const h=p+'/'+d+'/node_modules/node-pty/prebuilds';if(g.existsSync(h))for(const a of g.readdirSync(h)){const s=h+'/'+a+'/spawn-helper';if(g.existsSync(s))g.chmodSync(s,0o755)}}\"",
+    "build": "pnpm -r --filter './packages/*' build",
+    "typecheck": "pnpm -r --filter './packages/*' typecheck",
+    "test": "pnpm -r --filter './packages/*' test",
+    "dev:web": "pnpm --filter @cmdki/web dev"
+  }
+}

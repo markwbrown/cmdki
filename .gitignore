@@ -1,0 +1,7 @@
+/.idea/
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.cmdki/
+/CLAUDE.md

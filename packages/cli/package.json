@@ -1,0 +1,24 @@
+{
+  "name": "@cmdki/cli",
+  "version": "0.1.0",
+  "description": "ck — the cmdki command line (thin wrapper over @cmdki/core)",
+  "type": "module",
+  "bin": {
+    "ck": "./dist/ck.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/ck.js', 0o755)\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "true"
+  },
+  "dependencies": {
+    "@cmdki/api": "workspace:*",
+    "@cmdki/core": "workspace:*",
+    "commander": "^13.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
