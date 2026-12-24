@@ -1,0 +1,9 @@
+# Orca workspace setup: runs in every new worktree of this repo.
+scripts:
+  setup: |
+    if [ -f pnpm-lock.yaml ]; then
+      pnpm install --frozen-lockfile
+    elif [ -f package-lock.json ]; then
+      npm ci
+    fi
+setupAgentStartupPolicy: wait-for-setup
